@@ -67,6 +67,9 @@ select,input{width:100%;padding:8px 10px;border-radius:12px;border:2px solid var
 #badge{width:118px;height:134px}
 #card{padding:14px 24px 14px 14px;gap:12px}
 .winonly{background:#c6ebc9}
+.plus{display:flex;gap:6px;align-items:center}
+.plus input{min-width:0}
+.plus button{flex:none;padding:6px 12px}
 </style>
 </head>
 <body>
@@ -88,10 +91,9 @@ select,input{width:100%;padding:8px 10px;border-radius:12px;border:2px solid var
   <p id="now"></p>
   <div class="row"><button class="win" onclick="match(1)">Win (+1 star)</button><button class="lose" onclick="match(-1)">Lose (−1 star)</button></div>
   <div class="row"><button onclick="bonus(1)">Bonus star +1</button><button onclick="bonus(-1)">Star −1</button><button onclick="undo()">Undo</button></div>
-  <div class="row"><button class="winonly" onclick="tally('w')">Win +1 (no star)</button><button class="lose" onclick="tally('l')">Lose +1 (no star)</button></div>
   <p style="margin:14px 0 6px">Set your numbers</p>
   <div class="row"><label>Stars<input id="is" type="number" min="0"></label><label>Rank<select id="ir"><option value="epic">Epic</option><option value="legend">Legend</option><option value="mythic">Mythic (Honor, Glory, Immortal follow stars)</option></select></label></div>
-  <div class="row"><label>Wins<input id="iw" type="number" min="0"></label><label>Losses<input id="il" type="number" min="0"></label></div>
+  <div class="row"><label>Wins<span class="plus"><input id="iw" type="number" min="0"><button type="button" class="winonly" aria-label="Add 1" onclick="tally('w')">+1</button></span></label><label>Losses<span class="plus"><input id="il" type="number" min="0"><button type="button" class="lose" aria-label="Add 1" onclick="tally('l')">+1</button></span></label></div>
   <div class="row"><button onclick="save()">Save numbers</button></div>
 </div>
 
