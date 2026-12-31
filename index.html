@@ -6,7 +6,7 @@
 <title>ML star counter</title>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&display=swap" rel="stylesheet">
 <style>
-:root{--sky:#dceffa;--blue:#7da8c9;--ink:#3e1c0f;--pink:#ffc2ca}
+:root{--sky:#dceffa;--blue:#7da8c9;--ink:#3e1c0f;--pink:#ffc2ca;--pis:#}
 *{box-sizing:border-box;margin:0}
 body{background:transparent;color:var(--ink);font:600 16px 'Fredoka',Arial,sans-serif}
 #wrap{display:inline-block;position:relative;margin:8px;padding-top:70px}
@@ -20,8 +20,9 @@ body{background:transparent;color:var(--ink);font:600 16px 'Fredoka',Arial,sans-
 #score{display:flex;align-items:center;gap:14px}
 #stars{font-size:48px;font-weight:700;line-height:1.1;white-space:nowrap}
 #stars b{color:var(--ink)}
-#wl{gap:6px;font-size:18px}
-#wl span{width:126px;height:33px;align-items:center;padding:0 16px}
+#wl{display:grid;gap:4px;font-size:17px;white-space:nowrap}
+#wl span{display:flex;justify-content:space-between;gap:10px;padding:2px 12px;border:2px solid var(--ink);border-radius:99px;background:#fff}
+#wl span:last-child{background:var(--pink)}
 #wl i{font-style:normal}
 .pop{animation:pop .5s}
 @keyframes pop{40%{transform:scale(1.25)}}
@@ -33,7 +34,7 @@ body{background:transparent;color:var(--ink);font:600 16px 'Fredoka',Arial,sans-
 button{flex:1;padding:12px;border:2px solid var(--ink);border-radius:18px;font:600 18px 'Fredoka',Arial,sans-serif;color:var(--ink);background:#fff;box-shadow:0 3px 0 var(--ink);cursor:pointer}
 button:active{transform:translateY(3px);box-shadow:none}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-.win{background:#C5E3C1}.lose{background:var(--pink)}
+.win{background:var(--blue)}.lose{background:var(--pink)}
 label{flex:1;font-size:14px}
 select,input{width:100%;padding:8px 10px;border-radius:12px;border:2px solid var(--ink);background:#fff;color:var(--ink);font:inherit}
 #now{font-size:20px;margin-bottom:12px;padding:10px 14px;background:#fff;border:2px solid var(--ink);border-radius:18px}
