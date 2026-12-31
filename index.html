@@ -20,9 +20,8 @@ body{background:transparent;color:var(--ink);font:600 16px 'Fredoka',Arial,sans-
 #score{display:flex;align-items:center;gap:14px}
 #stars{font-size:48px;font-weight:700;line-height:1.1;white-space:nowrap}
 #stars b{color:var(--ink)}
-#wl{display:grid;gap:4px;font-size:17px;white-space:nowrap}
-#wl span{display:flex;justify-content:space-between;gap:10px;padding:2px 12px;border:2px solid var(--ink);border-radius:99px;background:#fff}
-#wl span:last-child{background:var(--pink)}
+#wl{gap:6px;font-size:18px}
+#wl span{width:126px;height:33px;align-items:center;padding:0 16px}
 #wl i{font-style:normal}
 .pop{animation:pop .5s}
 @keyframes pop{40%{transform:scale(1.25)}}
@@ -34,7 +33,7 @@ body{background:transparent;color:var(--ink);font:600 16px 'Fredoka',Arial,sans-
 button{flex:1;padding:12px;border:2px solid var(--ink);border-radius:18px;font:600 18px 'Fredoka',Arial,sans-serif;color:var(--ink);background:#fff;box-shadow:0 3px 0 var(--ink);cursor:pointer}
 button:active{transform:translateY(3px);box-shadow:none}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-.win{background:var(--blue)}.lose{background:var(--pink)}
+.win{background:#C5E3C1}.lose{background:var(--pink)}
 label{flex:1;font-size:14px}
 select,input{width:100%;padding:8px 10px;border-radius:12px;border:2px solid var(--ink);background:#fff;color:var(--ink);font:inherit}
 #now{font-size:20px;margin-bottom:12px;padding:10px 14px;background:#fff;border:2px solid var(--ink);border-radius:18px}
@@ -50,7 +49,7 @@ select,input{width:100%;padding:8px 10px;border-radius:12px;border:2px solid var
 #wl span{width:126px;height:33px;align-items:center;padding:0 16px}
 /* GIF anchored to the card's top border */
 #card{position:relative;display:flex}
-#mascot{top:auto;bottom:calc(100% - 15px);right:14px}
+#mascot{top:auto;bottom:calc(100% - 30px);right:14px}
 #rank{font-size:34px}
 </style>
 </head>
