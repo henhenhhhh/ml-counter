@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ML star counter</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:transparent;color:#fff;font:600 16px 'Barlow Semi Condensed',Arial,sans-serif}
+#card{display:inline-flex;align-items:center;gap:14px;margin:8px;padding:12px 22px 12px 14px;background:rgba(9,10,20,.88);border-radius:14px;border-bottom:3px solid #e9b83f}
+#star{height:40px;vertical-align:-4px}
+#art{width:100px;height:100px;object-fit:contain}
+[hidden]{display:none!important}
+#badge{width:84px;height:96px;display:grid;place-items:center;font-size:44px;color:#fff3c4;background:linear-gradient(160deg,#ffe08a,#b8781a 45%,#4a2a86);clip-path:polygon(50% 0,100% 18%,90% 72%,50% 100%,10% 72%,0 18%)}
+#rank{color:#ffd45c;font-size:22px;font-weight:800}
+#stars{font-size:50px;font-weight:800;line-height:1.05}
+#stars b{color:#ffd45c}
+#wl{display:flex;gap:14px;font-size:22px;white-space:nowrap}
+#wl span{color:#ffd45c}
+#wl i{font-style:normal;color:#fff}
+.pop{animation:pop .5s}
+@keyframes pop{40%{transform:scale(1.25)}}
+#dock{display:none;padding:10px;max-width:420px}
+.dock{background:#181920;min-height:100vh}
+.dock #dock{display:block}
+.dock #card{display:none}
+.row{display:flex;gap:8px;margin-bottom:8px}
+button{flex:1;padding:14px;border:0;border-radius:8px;font:800 20px inherit;font-family:inherit;color:#fff;background:#3a3c4a;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid #ffd45c}
+.win{background:#1f8a55}.lose{background:#b23b46}
+label{flex:1;font-size:14px}
+select,input{width:100%;padding:8px;border-radius:6px;border:1px solid #555;background:#0e0f14;color:#fff;font:inherit}
+#now{font-size:22px;margin-bottom:10px}
+</style>
+</head>
+<body>
+<div id="card">
+  <div id="logo"><div id="badge"></div><img id="art" alt="" hidden></div>
+  <div>
+    <div id="rank"></div>
+    <div id="stars"><img id="star" src="star.png" alt="★"> <b id="s"></b> </div>
+    <div id="wl"><span>WIN <i id="w"></i></span><span>LOSE <i id="l"></i></span></div>
+  </div>
+</div>
+
+<div id="dock">
+  <p id="now"></p>
+  <div class="row"><button class="win" onclick="match(1)">Win (+1 star)</button><button class="lose" onclick="match(-1)">Lose (−1 star)</button></div>
+  <div class="row"><button onclick="bonus(1)">Bonus star +1</button><button onclick="bonus(-1)">Star −1</button><button onclick="undo()">Undo</button></div>
+  <p style="margin:14px 0 6px">Set your numbers</p>
+  <div class="row"><label>Stars<input id="is" type="number" min="0"></label><label>Rank<select id="ir"><option value="epic">Epic</option><option value="legend">Legend</option><option value="mythic">Mythic (Honor, Glory, Immortal follow stars)</option></select></label></div>
+  <div class="row"><label>Wins<input id="iw" type="number" min="0"></label><label>Losses<input id="il" type="number" min="0"></label></div>
+  <div class="row"><button onclick="save()">Save numbers</button></div>
+</div>
+
+<script>
+const KEY='mlbb-counter', $=id=>document.getElementById(id);
+const dock=new URLSearchParams(location.search).has('dock');
+if(dock)document.body.className='dock';
+let data={s:128,r:'mythic',w:381,l:270}, history=[], last='';
+
+function load(){
+  let raw=null;
+  try{raw=localStorage.getItem(KEY)}catch(e){}
+  if(raw===last)return;
+  last=raw;
+  if(raw)data={...data,...JSON.parse(raw)};
+  render();
+}
+function commit(next){
+  data=next;
+  last=JSON.stringify(data);
+  try{localStorage.setItem(KEY,last)}catch(e){alert('Could not save. Check that browser storage is allowed.')}
+  render();
+}
+function change(fn){
+  load();
+  history.push({...data});
+  const d={...data};fn(d);
+  d.s=Math.max(0,d.s);
+  commit(d);
+}
+function match(r){change(d=>{d.s+=r;r>0?d.w++:d.l++})}
+function bonus(n){change(d=>{d.s+=n})}
+function undo(){if(history.length)commit(history.pop())}
+function save(){change(d=>{
+  d.r=$('ir').value;
+  for(const [k,id] of [['s','is'],['w','iw'],['l','il']]){
+    const v=parseInt($(id).value,10);
+    if(v>=0)d[k]=v;
+  }
+})}
+const RANKS={
+  epic:['Epic','◆','#c58bff','#4b1d82','polygon(50% 0,100% 50%,50% 100%,0 50%)'],
+  legend:['Legend','♜','#ff9a5c','#8a2410','polygon(0 0,100% 0,100% 65%,50% 100%,0 65%)'],
+  mythic:['Mythic','✦','#ff6fae','#6d1250','polygon(25% 3%,75% 3%,100% 50%,75% 97%,25% 97%,0 50%)'],
+  honor:['Mythical Honor','✪','#7fe0ff','#14507a','circle(44%)'],
+  glory:['Mythical Glory','♛','#ffd45c','#a3231f','polygon(0 12%,25% 32%,50% 0,75% 32%,100% 12%,88% 90%,50% 100%,12% 90%)'],
+  immortal:['Mythical Immortal','★','#fff0b0','#4a2a86','polygon(50% 0,65% 28%,100% 22%,82% 55%,92% 82%,50% 100%,8% 82%,18% 55%,0 22%,35% 28%)']
+};
+let shown='';
+function render(){
+  const {s,r,w,l}=data;
+  const key=r!=='mythic'?r:s>=100?'immortal':s>=50?'glory':s>=25?'honor':'mythic';
+  const [name,icon,c1,c2,shape]=RANKS[key];
+  $('rank').textContent=name;$('rank').style.color=c1;
+  $('badge').textContent=icon;
+  $('badge').style.background=`linear-gradient(160deg,${c1},${c2} 70%)`;
+  $('badge').style.clipPath=shape;
+  if(key!==shown){
+    shown=key;
+    const art=$('art');
+    art.hidden=true;$('badge').hidden=false;
+    art.onload=()=>{art.hidden=false;$('badge').hidden=true};
+    art.src=key+'.png';
+  }
+  if($('s').textContent && $('s').textContent!=String(s)){
+    $('s').classList.remove('pop');void $('s').offsetWidth;
+    $('s').style.display='inline-block';$('s').classList.add('pop');
+  }
+  $('s').textContent=s;$('w').textContent=w;$('l').textContent=l;
+  $('now').textContent=`${name}   ★ ${s}   Win ${w}   Lose ${l}`;
+  $('is').value=s;$('ir').value=r;$('iw').value=w;$('il').value=l;
+}
+render();load();
+addEventListener('storage',load);
+setInterval(load,500);
+</script>
+</body>
+</html>
