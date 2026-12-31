@@ -48,12 +48,16 @@ select,input{width:100%;padding:8px 10px;border-radius:12px;border:2px solid var
 #stars b{margin-left:6px}
 #wl{gap:6px;font-size:18px}
 #wl span{width:126px;height:33px;align-items:center;padding:0 16px}
+/* GIF anchored to the card's top border */
+#card{position:relative;display:flex}
+#mascot{top:auto;bottom:calc(100% - 15px);right:14px}
+#rank{font-size:34px}
 </style>
 </head>
 <body>
 <div id="wrap">
-  <img id="mascot" src="mascot.gif" alt="">
   <div id="card">
+    <img id="mascot" src="mascot.gif" alt="">
     <div id="logo"><div id="badge"></div><img id="art" alt="" hidden></div>
     <div>
       <div id="rank"></div>
