@@ -66,6 +66,7 @@ select,input{width:100%;padding:8px 10px;border-radius:12px;border:2px solid var
 #art{width:140px;height:140px}
 #badge{width:118px;height:134px}
 #card{padding:14px 24px 14px 14px;gap:12px}
+.winonly{background:#c6ebc9}
 </style>
 </head>
 <body>
@@ -87,6 +88,7 @@ select,input{width:100%;padding:8px 10px;border-radius:12px;border:2px solid var
   <p id="now"></p>
   <div class="row"><button class="win" onclick="match(1)">Win (+1 star)</button><button class="lose" onclick="match(-1)">Lose (−1 star)</button></div>
   <div class="row"><button onclick="bonus(1)">Bonus star +1</button><button onclick="bonus(-1)">Star −1</button><button onclick="undo()">Undo</button></div>
+  <div class="row"><button class="winonly" onclick="tally('w')">Win +1 (no star)</button><button class="lose" onclick="tally('l')">Lose +1 (no star)</button></div>
   <p style="margin:14px 0 6px">Set your numbers</p>
   <div class="row"><label>Stars<input id="is" type="number" min="0"></label><label>Rank<select id="ir"><option value="epic">Epic</option><option value="legend">Legend</option><option value="mythic">Mythic (Honor, Glory, Immortal follow stars)</option></select></label></div>
   <div class="row"><label>Wins<input id="iw" type="number" min="0"></label><label>Losses<input id="il" type="number" min="0"></label></div>
@@ -121,6 +123,7 @@ function change(fn){
   commit(d);
 }
 function match(r){change(d=>{d.s+=r;r>0?d.w++:d.l++})}
+function tally(k){change(d=>{d[k]++})}
 function bonus(n){change(d=>{d.s+=n})}
 function undo(){if(history.length)commit(history.pop())}
 function save(){change(d=>{
