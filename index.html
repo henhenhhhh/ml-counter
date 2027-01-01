@@ -73,7 +73,9 @@ select,input{width:100%;padding:8px 10px;border-radius:12px;border:2px solid var
 /* daily board */
 #daily{display:none}
 .daily #wrap{display:none}
-.daily #daily{display:block;width:100%;height:auto}
+.daily #daily{display:block;position:relative;width:58.9vw;height:auto;margin-left:35.8vw}
+/* white bar across the whole source */
+body.daily::before{content:"";position:fixed;top:0;left:0;width:100%;height:3.65vw;background:#fff}
 #daily text{font:600 132px 'Fredoka',Arial,sans-serif;text-anchor:middle;fill:#fff;stroke-width:12;stroke-linejoin:round;paint-order:stroke}
 #daily text.st{font-size:88px;fill:#9a5a1f;stroke:#fff;stroke-width:10}
 #daily text.st.cold{fill:#a8444b}
@@ -99,11 +101,11 @@ select,input{width:100%;padding:8px 10px;border-radius:12px;border:2px solid var
   <text id="dsv" x="241" y="519" stroke="#a07cc5"></text>
   <text id="dw" x="576" y="519" stroke="#72b390"></text>
   <text id="dl" x="910" y="519" stroke="#e87578"></text>
-  <svg id="ws" x="2460" y="307" width="487" height="127" viewBox="192 228 949 248" style="display:none">
+  <svg id="ws" x="2460" y="269" width="487" height="127" viewBox="192 228 949 248" style="display:none">
     <image href="wstreak2.webp" width="1344" height="756"/>
     <text class="st" id="wst" x="755" y="402"></text>
   </svg>
-  <svg id="ls" x="2460" y="310" width="461" height="113" viewBox="216 252 899 221" style="display:none">
+  <svg id="ls" x="2460" y="275" width="461" height="113" viewBox="216 252 899 221" style="display:none">
     <image href="lstreak2.webp" width="1344" height="756"/>
     <text class="st cold" id="lst" x="750" y="408"></text>
   </svg>
