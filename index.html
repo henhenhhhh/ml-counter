@@ -70,6 +70,11 @@ select,input{width:100%;padding:8px 10px;border-radius:12px;border:2px solid var
 .plus{display:flex;gap:6px;align-items:center}
 .plus input{min-width:0}
 .plus button{flex:none;padding:6px 12px}
+/* daily board */
+#daily{display:none}
+.daily #wrap{display:none}
+.daily #daily{display:block;width:100%;height:auto}
+#daily text{font:600 180px 'Fredoka',Arial,sans-serif;text-anchor:middle;fill:#fff;stroke-width:16;stroke-linejoin:round;paint-order:stroke}
 </style>
 </head>
 <body>
@@ -87,10 +92,18 @@ select,input{width:100%;padding:8px 10px;border-radius:12px;border:2px solid var
   </div>
 </div>
 
+<svg id="daily" viewBox="0 270 1152 380">
+  <image href="frame.webp" width="1152" height="864"/>
+  <text id="dsv" x="241" y="557" stroke="#a07cc5"></text>
+  <text id="dw" x="576" y="557" stroke="#72b390"></text>
+  <text id="dl" x="910" y="557" stroke="#e87578"></text>
+</svg>
+
 <div id="dock">
   <p id="now"></p>
   <div class="row"><button class="win" onclick="match(1)">Win (+1 star)</button><button class="lose" onclick="match(-1)">Lose (−1 star)</button></div>
   <div class="row"><button onclick="bonus(1)">Bonus star +1</button><button onclick="bonus(-1)">Star −1</button><button onclick="undo()">Undo</button></div>
+  <div class="row"><button onclick="savage(1)">Savage +1</button><button onclick="savage(-1)">Savage −1</button><button id="rd" onclick="resetDaily()">Reset daily</button></div>
   <p style="margin:14px 0 6px">Set your numbers</p>
   <div class="row"><label>Stars<input id="is" type="number" min="0"></label><label>Rank<select id="ir"><option value="epic">Epic</option><option value="legend">Legend</option><option value="mythic">Mythic (Honor, Glory, Immortal follow stars)</option></select></label></div>
   <div class="row"><label>Wins<span class="plus"><input id="iw" type="number" min="0"><button type="button" class="winonly" aria-label="Add 1" onclick="tally('w')">+1</button></span></label><label>Losses<span class="plus"><input id="il" type="number" min="0"><button type="button" class="lose" aria-label="Add 1" onclick="tally('l')">+1</button></span></label></div>
@@ -101,7 +114,8 @@ select,input{width:100%;padding:8px 10px;border-radius:12px;border:2px solid var
 const KEY='mlbb-counter', $=id=>document.getElementById(id);
 const dock=new URLSearchParams(location.search).has('dock');
 if(dock)document.body.className='dock';
-let data={s:128,r:'mythic',w:381,l:270}, history=[], last='';
+else if(new URLSearchParams(location.search).get('view')==='daily')document.body.className='daily';
+let data={s:128,r:'mythic',w:381,l:270, sv:0,dw:0,dl:0}, history=[], last='';
 
 function load(){
   let raw=null;
@@ -124,9 +138,17 @@ function change(fn){
   d.s=Math.max(0,d.s);
   commit(d);
 }
-function match(r){change(d=>{d.s+=r;r>0?d.w++:d.l++})}
-function tally(k){change(d=>{d[k]++})}
+function match(r){change(d=>{d.s+=r;if(r>0){d.w++;d.dw++}else{d.l++;d.dl++}})}
+function tally(k){change(d=>{d[k]++;d['d'+k]++})}
 function bonus(n){change(d=>{d.s+=n})}
+function savage(n){change(d=>{d.sv=Math.max(0,d.sv+n)})}
+let armed;
+function resetDaily(){
+  const b=$('rd');
+  const disarm=()=>{clearTimeout(armed);armed=null;b.textContent='Reset daily'};
+  if(!armed){b.textContent='Click again';armed=setTimeout(disarm,3000);return}
+  disarm();change(d=>{d.sv=d.dw=d.dl=0});
+}
 function undo(){if(history.length)commit(history.pop())}
 function save(){change(d=>{
   d.r=$('ir').value;
@@ -164,7 +186,9 @@ function render(){
     $('s').style.display='inline-block';$('s').classList.add('pop');
   }
   $('s').textContent=s;$('w').textContent=w;$('l').textContent=l;
-  $('now').textContent=`${name}   ★ ${s}   Win ${w}   Lose ${l}`;
+  const {sv,dw,dl}=data;
+  $('dsv').textContent=sv;$('dw').textContent=dw;$('dl').textContent=dl;
+  $('now').textContent=`${name}   ★ ${s}   Total W ${w} L ${l}   Today W ${dw} L ${dl} Savage ${sv}`;
   $('is').value=s;$('ir').value=r;$('iw').value=w;$('il').value=l;
 }
 render();load();
