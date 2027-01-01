@@ -160,7 +160,7 @@ function resetDaily(){
   const b=$('rd');
   const disarm=()=>{clearTimeout(armed);armed=null;b.textContent='Reset daily'};
   if(!armed){b.textContent='Click again';armed=setTimeout(disarm,3000);return}
-  disarm();change(d=>{d.sv=d.dw=d.dl=d.k=0});
+  disarm();change(d=>{d.dw=d.dl=d.k=0});
 }
 function undo(){if(history.length)commit(history.pop())}
 function save(){change(d=>{
